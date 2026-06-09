@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "feature_id": "article-lifecycle",
+  "input_mode": "integrated",
+  "feature_spec_path": "Assignment 01/codebases/realworld/specification/features/article-lifecycle.md",
+  "structured_requirements_path": "Assignment 02/outputs/structured-requirements/article-lifecycle.json",
+  "risk_analysis_path": "Assignment 02/outputs/risk-analysis/article-lifecycle/risk-analysis.json",
+  "review_context": {
+    "revision": 1,
+    "designer_revisions_path": "Assignment 02/inputs/review/article-lifecycle-integrated-rev1.json"
+  }
+}

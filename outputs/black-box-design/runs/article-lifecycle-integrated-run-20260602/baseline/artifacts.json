@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_id": "A2-BB-ARTICLE-LIFECYCLE-INT-R0",
+    "feature_id": "article-lifecycle",
+    "prompt_version": "v1.0",
+    "revision": 0,
+    "generated_at": "2026-06-02T11:40:00+08:00"
+  },
+  "coverage_items": [
+    {
+      "id": "CI-1",
+      "requirement_ids": [
+        "R1"
+      ],
+      "technique": "EP",
+      "description": "Create authentication gate"
+    },
+    {
+      "id": "CI-2",
+      "requirement_ids": [
+        "R2",
+        "R3"
+      ],
+      "technique": "EP",
+      "description": "Valid create path and response contract"
+    },
+    {
+      "id": "CI-3",
+      "requirement_ids": [
+        "R4"
+      ],
+      "technique": "EP",
+      "description": "Invalid create payload rejection"
+    },
+    {
+      "id": "CI-4",
+      "requirement_ids": [
+        "R5"
+      ],
+      "technique": "EP",
+      "description": "Owner update succeeds"
+    },
+    {
+      "id": "CI-5",
+      "requirement_ids": [
+        "R6"
+      ],
+      "technique": "DT",
+      "description": "Partial update and tagList decision combinations"
+    },
+    {
+      "id": "CI-7",
+      "requirement_ids": [
+        "R8"
+      ],
+      "technique": "EP",
+      "description": "Owner delete succeeds"
+    },
+    {
+      "id": "CI-8",
+      "requirement_ids": [
+        "R9"
+      ],
+      "technique": "Scenario",
+      "description": "Post-delete detail retrieval failure"
+    },
+    {
+      "id": "CI-10",
+      "requirement_ids": [
+        "R11"
+      ],
+      "technique": "Scenario",
+      "description": "Update persistence observable through GET"
+    }
+  ],
+  "equivalence_partitions": [
+    {
+      "id": "EP-1",
+      "requirement_ids": [
+        "R1"
+      ],
+      "description": "Missing auth token on create",
+      "test_case_ids": [
+        "TC-001"
+      ]
+    },
+    {
+      "id": "EP-2",
+      "requirement_ids": [
+        "R2"
+      ],
+      "description": "Valid create payload accepted",
+      "test_case_ids": [
+        "TC-002"
+      ]
+    },
+    {
+      "id": "EP-3",
+      "requirement_ids": [
+        "R3"
+      ],
+      "description": "Create response includes required fields",
+      "test_case_ids": [
+        "TC-003"
+      ]
+    },
+    {
+      "id": "EP-4",
+      "requirement_ids": [
+        "R2"
+      ],
+      "description": "Duplicate title still accepted",
+      "test_case_ids": [
+        "TC-004"
+      ]
+    },
+    {
+      "id": "EP-5",
+      "requirement_ids": [
+        "R4"
+      ],
+      "description": "Invalid create values rejected",
+      "test_case_ids": [
+        "TC-005",
+        "TC-006",
+        "TC-007"
+      ]
+    },
+    {
+      "id": "EP-8",
+      "requirement_ids": [
+        "R5"
+      ],
+      "description": "Owner update success",
+      "test_case_ids": [
+        "TC-008"
+      ]
+    },
+    {
+      "id": "EP-9",
+      "requirement_ids": [
+        "R6"
+      ],
+      "description": "Partial update preserves omitted fields",
+      "test_case_ids": [
+        "TC-009"
+      ]
+    },
+    {
+      "id": "EP-10",
+      "requirement_ids": [
+        "R8"
+      ],
+      "description": "Owner delete success",
+      "test_case_ids": [
+        "TC-014"
+      ]
+    }
+  ],
+  "boundary_values": [
+    {
+      "id": "BVA-1",
+      "requirement_ids": [
+        "R2"
+      ],
+      "description": "Duplicate title boundary",
+      "test_case_ids": [
+        "TC-004"
+      ]
+    },
+    {
+      "id": "BVA-2",
+      "requirement_ids": [
+        "R4"
+      ],
+      "description": "Title empty vs non-empty",
+      "test_case_ids": [
+        "TC-005",
+        "TC-002"
+      ]
+    },
+    {
+      "id": "BVA-3",
+      "requirement_ids": [
+        "R4"
+      ],
+      "description": "Description empty vs non-empty",
+      "test_case_ids": [
+        "TC-006",
+        "TC-002"
+      ]
+    },
+    {
+      "id": "BVA-4",
+      "requirement_ids": [
+        "R4"
+      ],
+      "description": "Body empty vs non-empty",
+      "test_case_ids": [
+        "TC-007",
+        "TC-002"
+      ]
+    },
+    {
+      "id": "BVA-5",
+      "requirement_ids": [
+        "R6"
+      ],
+      "description": "tagList empty array boundary",
+      "test_case_ids": [
+        "TC-011"
+      ]
+    },
+    {
+      "id": "BVA-6",
+      "requirement_ids": [
+        "R6"
+      ],
+      "description": "tagList null boundary",
+      "test_case_ids": [
+        "TC-012"
+      ]
+    }
+  ],
+  "decision_tables": [
+    {
+      "id": "DT-1",
+      "requirement_ids": [
+        "R6"
+      ],
+      "conditions": [
+        "tagList omitted",
+        "tagList = []",
+        "tagList = null",
+        "tagList = non-empty array"
+      ],
+      "rules": [
+        {
+          "rule": "omit",
+          "expected": "preserve existing tags",
+          "test_case_id": "TC-010"
+        },
+        {
+          "rule": "empty-array",
+          "expected": "clear all tags",
+          "test_case_id": "TC-011"
+        },
+        {
+          "rule": "null",
+          "expected": "reject request",
+          "test_case_id": "TC-012"
+        },
+        {
+          "rule": "replace",
+          "expected": "replace tags",
+          "test_case_id": "TC-013"
+        }
+      ]
+    }
+  ],
+  "test_scenarios": [
+    {
+      "id": "SC-01",
+      "requirement_ids": [
+        "R1"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "title": "Unauthenticated create rejected"
+    },
+    {
+      "id": "SC-02",
+      "requirement_ids": [
+        "R2"
+      ],
+      "type": "Happy Path",
+      "priority": "High",
+      "title": "Valid create succeeds"
+    },
+    {
+      "id": "SC-03",
+      "requirement_ids": [
+        "R3"
+      ],
+      "type": "Happy Path",
+      "priority": "Medium",
+      "title": "Create response completeness"
+    },
+    {
+      "id": "SC-04",
+      "requirement_ids": [
+        "R2"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "title": "Duplicate title behavior"
+    },
+    {
+      "id": "SC-05",
+      "requirement_ids": [
+        "R4"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "title": "Invalid create payload rejected"
+    },
+    {
+      "id": "SC-08",
+      "requirement_ids": [
+        "R5",
+        "R6"
+      ],
+      "type": "Happy Path",
+      "priority": "High",
+      "title": "Owner update and partial update"
+    },
+    {
+      "id": "SC-09",
+      "requirement_ids": [
+        "R6"
+      ],
+      "type": "State",
+      "priority": "High",
+      "title": "tagList decision combinations"
+    },
+    {
+      "id": "SC-10",
+      "requirement_ids": [
+        "R11"
+      ],
+      "type": "State",
+      "priority": "Medium",
+      "title": "Update persistence"
+    },
+    {
+      "id": "SC-11",
+      "requirement_ids": [
+        "R8"
+      ],
+      "type": "Happy Path",
+      "priority": "High",
+      "title": "Owner delete success"
+    },
+    {
+      "id": "SC-12",
+      "requirement_ids": [
+        "R9"
+      ],
+      "type": "State",
+      "priority": "Medium",
+      "title": "Post-delete detail not found"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "title": "Reject unauthenticated create",
+      "requirement_ids": [
+        "R1"
+      ],
+      "priority": "High",
+      "steps": [
+        "POST /articles without Authorization header"
+      ],
+      "expected_result": "Request is rejected as unauthorized"
+    },
+    {
+      "id": "TC-002",
+      "title": "Create article with valid payload",
+      "requirement_ids": [
+        "R2"
+      ],
+      "priority": "High",
+      "steps": [
+        "POST /articles with valid token and non-empty title/description/body"
+      ],
+      "expected_result": "HTTP 201 and created article object returned"
+    },
+    {
+      "id": "TC-003",
+      "title": "Verify create response fields",
+      "requirement_ids": [
+        "R3"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "Inspect successful create response payload"
+      ],
+      "expected_result": "Response includes required article identity, content, and author metadata"
+    },
+    {
+      "id": "TC-004",
+      "title": "Duplicate title unique slug",
+      "requirement_ids": [
+        "R2",
+        "R3"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "Create two articles with identical title"
+      ],
+      "expected_result": "Both creates succeed and returned slugs differ"
+    },
+    {
+      "id": "TC-005",
+      "title": "Empty title rejected",
+      "requirement_ids": [
+        "R4"
+      ],
+      "priority": "High",
+      "steps": [
+        "POST /articles with empty title"
+      ],
+      "expected_result": "Validation error returned"
+    },
+    {
+      "id": "TC-006",
+      "title": "Empty description rejected",
+      "requirement_ids": [
+        "R4"
+      ],
+      "priority": "High",
+      "steps": [
+        "POST /articles with empty description"
+      ],
+      "expected_result": "Validation error returned"
+    },
+    {
+      "id": "TC-007",
+      "title": "Empty body rejected",
+      "requirement_ids": [
+        "R4"
+      ],
+      "priority": "High",
+      "steps": [
+        "POST /articles with empty body"
+      ],
+      "expected_result": "Validation error returned"
+    },
+    {
+      "id": "TC-008",
+      "title": "Owner updates body",
+      "requirement_ids": [
+        "R5"
+      ],
+      "priority": "High",
+      "steps": [
+        "PUT /articles/{slug} with owner token and new body"
+      ],
+      "expected_result": "Update succeeds and body reflects new value"
+    },
+    {
+      "id": "TC-009",
+      "title": "Partial update preserves fields",
+      "requirement_ids": [
+        "R6"
+      ],
+      "priority": "High",
+      "steps": [
+        "PUT only body, then GET same slug"
+      ],
+      "expected_result": "Unmodified fields remain unchanged"
+    },
+    {
+      "id": "TC-010",
+      "title": "Omitted tagList preserves tags",
+      "requirement_ids": [
+        "R6"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "PUT update payload without tagList field"
+      ],
+      "expected_result": "Existing tags remain unchanged"
+    },
+    {
+      "id": "TC-011",
+      "title": "Empty tagList clears tags",
+      "requirement_ids": [
+        "R6"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "PUT update payload with tagList=[]"
+      ],
+      "expected_result": "Article tagList becomes empty"
+    },
+    {
+      "id": "TC-012",
+      "title": "Null tagList rejected",
+      "requirement_ids": [
+        "R6"
+      ],
+      "priority": "High",
+      "steps": [
+        "PUT update payload with tagList=null"
+      ],
+      "expected_result": "Validation error returned"
+    },
+    {
+      "id": "TC-013",
+      "title": "Non-empty tagList replaces tags",
+      "requirement_ids": [
+        "R6"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "PUT update payload with tagList=['newTag']"
+      ],
+      "expected_result": "Article tagList replaced by supplied values"
+    },
+    {
+      "id": "TC-014",
+      "title": "Owner delete succeeds",
+      "requirement_ids": [
+        "R8"
+      ],
+      "priority": "High",
+      "steps": [
+        "DELETE /articles/{slug} with owner token"
+      ],
+      "expected_result": "Delete succeeds with success status"
+    },
+    {
+      "id": "TC-015",
+      "title": "Updated article remains updated",
+      "requirement_ids": [
+        "R11"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "GET /articles/{slug} after successful update"
+      ],
+      "expected_result": "GET response reflects updated state"
+    },
+    {
+      "id": "TC-016",
+      "title": "Deleted article cannot be fetched",
+      "requirement_ids": [
+        "R9"
+      ],
+      "priority": "Medium",
+      "steps": [
+        "GET /articles/{slug} after successful delete"
+      ],
+      "expected_result": "Retrieval fails or indicates not-found semantics"
+    }
+  ],
+  "traceability": [
+    {
+      "requirement_id": "R1",
+      "coverage_item_id": "CI-1",
+      "technique": "EP",
+      "analysis_id": "EP-1",
+      "test_case_ids": [
+        "TC-001"
+      ]
+    },
+    {
+      "requirement_id": "R2",
+      "coverage_item_id": "CI-2",
+      "technique": "EP",
+      "analysis_id": "EP-2",
+      "test_case_ids": [
+        "TC-002",
+        "TC-004"
+      ]
+    },
+    {
+      "requirement_id": "R3",
+      "coverage_item_id": "CI-2",
+      "technique": "EP",
+      "analysis_id": "EP-3",
+      "test_case_ids": [
+        "TC-003",
+        "TC-004"
+      ]
+    },
+    {
+      "requirement_id": "R4",
+      "coverage_item_id": "CI-3",
+      "technique": "EP",
+      "analysis_id": "EP-5",
+      "test_case_ids": [
+        "TC-005",
+        "TC-006",
+        "TC-007"
+      ]
+    },
+    {
+      "requirement_id": "R5",
+      "coverage_item_id": "CI-4",
+      "technique": "EP",
+      "analysis_id": "EP-8",
+      "test_case_ids": [
+        "TC-008"
+      ]
+    },
+    {
+      "requirement_id": "R6",
+      "coverage_item_id": "CI-5",
+      "technique": "DT",
+      "analysis_id": "DT-1",
+      "test_case_ids": [
+        "TC-009",
+        "TC-010",
+        "TC-011",
+        "TC-012",
+        "TC-013"
+      ]
+    },
+    {
+      "requirement_id": "R8",
+      "coverage_item_id": "CI-7",
+      "technique": "EP",
+      "analysis_id": "EP-10",
+      "test_case_ids": [
+        "TC-014"
+      ]
+    },
+    {
+      "requirement_id": "R9",
+      "coverage_item_id": "CI-8",
+      "technique": "Scenario",
+      "analysis_id": "SC-12",
+      "test_case_ids": [
+        "TC-016"
+      ]
+    },
+    {
+      "requirement_id": "R11",
+      "coverage_item_id": "CI-10",
+      "technique": "Scenario",
+      "analysis_id": "SC-10",
+      "test_case_ids": [
+        "TC-015"
+      ]
+    }
+  ],
+  "coverage_metrics": {
+    "requirement_coverage": 0.75,
+    "ep_coverage": 1.0,
+    "bva_coverage": 1.0,
+    "dt_coverage": 1.0,
+    "duplicate_case_rate": 0.0
+  },
+  "revision_log": []
+}

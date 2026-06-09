@@ -1,0 +1,58 @@
+[
+  {
+    "revision": 1,
+    "source": "Assignment 02/inputs/review/article-lifecycle-integrated-rev1.json",
+    "designer_action": "interactive_review",
+    "changes": [
+      {
+        "action": "add",
+        "target_type": "coverage_item",
+        "target_id": "CI-13",
+        "summary": "Added ownership/auth negative partitions for update and delete."
+      },
+      {
+        "action": "add",
+        "target_type": "coverage_item",
+        "target_id": "CI-14",
+        "summary": "Added post-delete list observability coverage for R12."
+      },
+      {
+        "action": "add",
+        "target_type": "test_case",
+        "target_id": "TC-019",
+        "summary": "Added unauthorized/non-owner update rejection case."
+      },
+      {
+        "action": "add",
+        "target_type": "test_case",
+        "target_id": "TC-020",
+        "summary": "Added unauthorized/non-owner delete rejection case."
+      },
+      {
+        "action": "add",
+        "target_type": "test_case",
+        "target_id": "TC-021",
+        "summary": "Added detail and list non-observability check after delete."
+      }
+    ]
+  },
+  {
+    "revision": 2,
+    "source": "Assignment 02/inputs/review/article-lifecycle-integrated-rev2.json",
+    "designer_action": "interactive_review",
+    "changes": [
+      {
+        "action": "modify",
+        "target_type": "test_case",
+        "target_id": "TC-021",
+        "summary": "Refined expected result to explicit detail/list not-found observability semantics."
+      },
+      {
+        "action": "modify",
+        "target_type": "traceability",
+        "target_id": "R12-CI-14",
+        "summary": "Pinned R12 to dedicated list/detail observability check."
+      }
+    ]
+  }
+]
